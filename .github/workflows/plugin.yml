@@ -1,0 +1,22 @@
+name: Plugin and voice example
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the plugin and pinned example dependencies
+        working-directory: demos
+        run: python -m pip install -r requirements-livekit.txt
+      - name: Exercise the streaming adapter
+        run: python -m unittest discover -s tests -v
+      - name: Load both speech providers and the example
+        run: |
+          python -c 'from livekit.plugins import pyai; pyai.STT(api_key="offline-test"); pyai.TTS(api_key="offline-test", voice="stock_emma_en_gb")'
+          python demos/livekit_agent.py --help
