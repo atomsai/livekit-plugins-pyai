@@ -5,7 +5,7 @@ Use PyAI Hear to transcribe a participant’s speech in a Python LiveKit agent. 
 ## Install and authenticate
 
 ```sh
-python -m pip install livekit-plugins-pyai==0.1.3
+python -m pip install livekit-plugins-pyai==0.1.4
 ```
 
 Create a [PyAI API key](https://console.pyai.com/) and set `PYAI_API_KEY` in the agent worker’s environment. Enable `hear:stream` for a live conversation and `hear:transcribe` for batch recognition. PyAI maintains the plugin and meters speech usage on your PyAI account.
