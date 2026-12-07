@@ -75,4 +75,4 @@ depends on your network, selected voice, LLM and turn policy.
 
 The example pins LiveKit Agents, OpenAI, and Silero to 1.8.9. PyAI verified a two-turn voice conversation with plugin 0.1.2 and LiveKit Agents 1.8.0 on Python 3.12 on November 12, 2026. The repository checks install the pinned example dependencies, exercise the streaming adapter, and load the example.
 
-PyAI maintains this plugin under the [Apache 2.0 license](LICENSE). [Released package](https://pypi.org/project/livekit-plugins-pyai/) · [Report an issue](https://github.com/atomsai/livekit-plugins-pyai/issues).
+PyAI is operated by AtomsAI, Inc. The PyAI team maintains this plugin under the [Apache 2.0 license](LICENSE). [Released package](https://pypi.org/project/livekit-plugins-pyai/) · [Report an issue](https://github.com/atomsai/livekit-plugins-pyai/issues).
