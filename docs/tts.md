@@ -5,7 +5,7 @@ Use PyAI Speak to give a Python LiveKit agent a voice. For each synthesis reques
 ## Install and authenticate
 
 ```sh
-python -m pip install livekit-plugins-pyai==0.1.3
+python -m pip install livekit-plugins-pyai==0.1.4
 ```
 
 Create a [PyAI API key](https://console.pyai.com/) with the `speak:synthesize` scope and set `PYAI_API_KEY` in the agent worker’s environment. PyAI maintains the plugin and meters speech usage on your PyAI account.

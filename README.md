@@ -5,7 +5,7 @@ Add speech recognition and synthesis to a Python LiveKit agent. Hear streams int
 ## Install
 
 ```sh
-python -m pip install livekit-plugins-pyai==0.1.3
+python -m pip install livekit-plugins-pyai==0.1.4
 ```
 
 The plugin supports Python 3.10 or newer. Set `PYAI_API_KEY` in the worker environment. The key needs `hear:stream` for microphone input, `hear:transcribe` for batch recognition, and `speak:synthesize` for spoken replies. [Create a PyAI API key](https://console.pyai.com/).
