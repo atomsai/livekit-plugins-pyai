@@ -2,6 +2,8 @@
 
 Use PyAI Speak to give a Python LiveKit agent a voice. For each synthesis request, the plugin forwards mono PCM audio to LiveKit as it arrives. The default output sample rate is 24 kHz.
 
+For a complete speech-to-speech model with tool calls, see [PyAI Omni](realtime.md).
+
 ## Install and authenticate
 
 ```sh

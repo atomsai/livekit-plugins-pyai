@@ -1,4 +1,4 @@
-"""PyAI (Hear + Speak) plugin for LiveKit Agents.
+"""PyAI (Hear, Speak and Omni) plugin for LiveKit Agents.
 
     from livekit.plugins import pyai
 
@@ -10,6 +10,7 @@
     )
 """
 
+from .realtime import RealtimeModel
 from .stt import STT
 from .tts import TTS
 from .version import __version__
@@ -17,5 +18,6 @@ from .version import __version__
 # Explicit, unambiguous aliases for when `STT`/`TTS` are too generic at a glance.
 PyAISTT = STT
 PyAITTS = TTS
+Omni = RealtimeModel
 
-__all__ = ["STT", "TTS", "PyAISTT", "PyAITTS", "__version__"]
+__all__ = ["STT", "TTS", "PyAISTT", "PyAITTS", "RealtimeModel", "Omni", "__version__"]
