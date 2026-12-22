@@ -1,8 +1,37 @@
-# PyAI Hear and Speak for LiveKit Agents
+# PyAI Hear, Speak and Omni for LiveKit Agents
 
-Add speech recognition and synthesis to a Python LiveKit agent. Hear streams interim and final transcripts and can transcribe a recorded buffer. Speak streams mono PCM audio to the agent as PyAI generates it.
+Use the Python plugin for a complete speech-to-speech conversation with Omni or combine Hear and Speak with your own language model.
 
-## Install
+| Provider | LiveKit interface | Guide | Runnable example |
+| --- | --- | --- | --- |
+| Hear · speech-to-text | `pyai.STT()` | [Transcribe audio](docs/stt.md) | [Hear and Speak agent](demos/livekit_agent.py) |
+| Speak · text-to-speech | `pyai.TTS(voice=...)` | [Synthesize speech](docs/tts.md) | [Hear and Speak agent](demos/livekit_agent.py) |
+| Omni · realtime speech-to-speech | `pyai.RealtimeModel()` | [Stream audio and call tools](docs/realtime.md) | [Omni office assistant](demos/omni_agent.py) |
+
+## Review Omni from source
+
+The review branch includes all three providers. Set `PYAI_API_KEY` with the `omni:session` scope and use Python 3.12. The [Omni example](demos/omni_agent.py) needs only that key in console mode.
+
+```sh
+git clone --depth 1 --branch feat/omni-realtime https://github.com/atomsai/livekit-plugins-pyai.git
+cd livekit-plugins-pyai
+python3.12 -m venv .venv
+.venv/bin/python -m pip install . livekit-agents==1.8.9
+.venv/bin/python demos/omni_agent.py console --no-text
+```
+
+After the greeting, ask “What time does the office open?” LiveKit runs a local function and Omni should answer 9 a.m. on weekdays. The demo closes after 60 seconds. The [Omni guide](docs/realtime.md) covers interruption, language and voice selection, tools, rooms and offline verification.
+
+```python
+from livekit.agents import AgentSession
+from livekit.plugins import pyai
+
+session = AgentSession(llm=pyai.RealtimeModel(greeting="Hi! How can I help?"))
+```
+
+## Install Hear and Speak from PyPI
+
+PyPI version 0.1.4 includes Hear and Speak. For Omni, use the source installation above.
 
 ```sh
 python -m pip install livekit-plugins-pyai==0.1.4
@@ -26,7 +55,7 @@ session = AgentSession(
 
 [Hear provider guide](docs/stt.md) · [Speak provider guide](docs/tts.md) · [Complete voice agent](demos/livekit_agent.py)
 
-## Run a conversation
+## Run the Hear and Speak example
 
 The example connects Hear, OpenAI, Silero voice activity detection, and Speak. Use Python 3.12 and set `PYAI_API_KEY` and `OPENAI_API_KEY` in your shell. The example uses your provider accounts for the conversation.
 
@@ -73,6 +102,6 @@ depends on your network, selected voice, LLM and turn policy.
 
 ## Compatibility and maintenance
 
-The example pins LiveKit Agents, OpenAI, and Silero to 1.8.9. PyAI verified a two-turn voice conversation with plugin 0.1.2 and LiveKit Agents 1.8.0 on Python 3.12 on November 12, 2026. The repository checks install the pinned example dependencies, exercise the streaming adapter, and load the example.
+The Hear and Speak example pins LiveKit Agents, OpenAI, and Silero to 1.8.9. PyAI verified a two-turn voice conversation with plugin 0.1.2 and LiveKit Agents 1.8.0 on Python 3.12 on November 12, 2026. The repository checks install the pinned example dependencies, exercise the streaming adapters against local fixtures, and load both examples.
 
 PyAI is operated by AtomsAI, Inc. The PyAI team maintains this plugin under the [Apache 2.0 license](LICENSE). [Released package](https://pypi.org/project/livekit-plugins-pyai/) · [Report an issue](https://github.com/atomsai/livekit-plugins-pyai/issues).

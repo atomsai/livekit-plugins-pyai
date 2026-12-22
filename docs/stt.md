@@ -2,6 +2,8 @@
 
 Use PyAI Hear to transcribe a participant’s speech in a Python LiveKit agent. Hear streams interim and final transcripts as the participant speaks. You can also use the plugin’s `recognize()` method with a recorded audio buffer.
 
+For a complete speech-to-speech model with tool calls, see [PyAI Omni](realtime.md).
+
 ## Install and authenticate
 
 ```sh

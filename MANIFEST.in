@@ -1,2 +1,4 @@
 include LICENSE
 recursive-include examples *.py
+recursive-include demos *.py *.txt
+recursive-include docs *.md
